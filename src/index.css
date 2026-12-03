@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.025em;
+    overflow-wrap: break-word;
+  }
+
+  body {
+    @apply bg-[#F8FAFC] text-slate-900 dark:bg-[#050814] dark:text-slate-100 transition-colors duration-300 antialiased;
+    background-image: radial-gradient(rgba(59, 130, 246, 0.08) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .dark body {
+    background-image: radial-gradient(rgba(56, 189, 248, 0.07) 1px, transparent 1px);
+  }
+
+  ::selection {
+    @apply bg-blue-600 text-white;
+  }
+}
+
+@layer components {
+  section {
+    @apply py-12 sm:py-16 lg:py-20 overflow-x-clip;
+  }
+
+  .glass-card {
+    @apply bg-white/80 dark:bg-[#0B1124]/80 backdrop-blur-xl border border-slate-200/90 dark:border-slate-800/90 shadow-[0_16px_40px_-15px_rgba(15,23,42,0.08)] dark:shadow-[0_16px_40px_-15px_rgba(0,0,0,0.65)];
+  }
+}
+
+/* Hide horizontal scrollbar on filter & project pills while keeping touch scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
